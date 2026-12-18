@@ -1,6 +1,6 @@
 # Fabric App + Data Agent architecture
 
-This reference shows how a Microsoft Fabric App built with Rayfin can ask questions of a published Fabric Data Agent. It uses a synthetic invoice-review scenario. It contains diagrams and design notes only, not application code, data, or deployment configuration.
+This reference shows how a Microsoft Fabric App built with Rayfin can ask questions of a published Fabric Data Agent. It includes a portable invoice-review sample, the architecture diagrams, and optional Bicep for a new Fabric capacity. No credentials, original dataset, or live deployment settings are included.
 
 **The verified path is Rayfin Function → Fabric Data Agent MCP.** The app runs on Fabric without separately provisioning Azure Functions, App Service, Azure OpenAI, Foundry, or a new Entra app registration. Fabric SSO determines who can use the app. The Function calls Fabric as the **Fabric app item's owner**, so the viewer's source-level permissions do not determine what the app returns.
 
@@ -16,6 +16,10 @@ This reference shows how a Microsoft Fabric App built with Rayfin can ask questi
 ![End-to-end architecture: viewer signs in to the protected Fabric App, and a Rayfin Function queries the published Data Agent as the app owner](diagrams/01-end-to-end.png)
 
 Each view has a PNG for reading and a matching `.excalidraw` file for editing.
+
+## Run and deploy the sample
+
+See the [app runbook](app/README.md) for a local development run, a Fabric deployment on an existing capacity, and optional Azure capacity provisioning with [Bicep](infra/fabric-capacity.bicep). The [synthetic Warehouse seed](examples/synthetic-invoices.sql) is optional. The diagrams show the original ontology-backed demo; the portable app can ask any compatible published agent, including one backed by the two example Warehouse tables.
 
 ## Choose the identity before choosing the integration
 
