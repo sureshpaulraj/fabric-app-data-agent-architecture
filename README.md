@@ -21,6 +21,8 @@ Each view has a PNG for reading and a matching `.excalidraw` file for editing.
 
 See the [app runbook](app/README.md) for a local development run, a Fabric deployment on an existing capacity, and optional Azure capacity provisioning with [Bicep](infra/fabric-capacity.bicep). The [synthetic Warehouse seed](examples/synthetic-invoices.sql) is optional. The diagrams show the original ontology-backed demo; the portable app can ask any compatible published agent, including one backed by the two example Warehouse tables.
 
+To check the agent's answers independently of the app, use the [Fabric Data Agent SDK evaluation notebook](evaluation/README.md) with six questions backed by that synthetic seed.
+
 ## Choose the identity before choosing the integration
 
 | Integration | Effective identity | Status and requirements |
